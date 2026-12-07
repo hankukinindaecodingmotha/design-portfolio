@@ -86,6 +86,31 @@ export const categories = [
 
 export const projects = [
   {
+    id: 3,
+    slug: 'mies-in-parallel',
+    title: 'Mies in Parallel',
+    category: 'Editorial Design',
+    year: '2026',
+    description: '미스 반 데어 로에의 건축을 따라 걷는 스크롤 전시',
+    longDescription:
+      '바르셀로나 파빌리온(1929), 에디스 판스워스 하우스(1951), 시그램 빌딩(1958)을 한 화면에 나열하는 대신, 관람자가 스크롤을 내리며 시대와 공간을 차례로 만나도록 구성했습니다. 모바일에서는 작품별 설명 바로 아래에서 모형과 평면을 비교할 수 있습니다.',
+    process: [
+      ['편집에서 웹으로', '건물의 모습을 먼저 보여주고 도면에서 공간의 이유를 읽는 편집 구조를 웹에 옮겼습니다. 각 장면에서 독립 벽, 테라스, 광장 중 하나에 집중하도록 했습니다.'],
+      ['모형과 평면', 'Blender로 세 건축의 개념 모형을 만들고, 같은 공간을 위에서 보는 평면을 붙였습니다. 전시관에서 주택, 도시 광장으로 규모가 달라져도 동선을 비교할 수 있도록 했습니다.'],
+    ],
+    cover: 'demos/mies-in-parallel/barcelona.webp',
+    coverAlt: '수반과 낮은 지붕이 보이는 바르셀로나 파빌리온 개념 모형',
+    color: '#1d1d1d',
+    accent: '#eceae4',
+    tags: ['Editorial', 'Interactive', 'Blender'],
+    featured: true,
+    client: 'Personal',
+    role: 'Editorial / Interaction Design',
+    sourcePath: 'works/mies-in-parallel',
+    liveUrl: 'demos/mies-in-parallel/',
+    liveLabel: '인터랙티브 전시 보기',
+  },
+  {
     id: 1,
     slug: 'hand-motion',
     title: 'Hand Motion',

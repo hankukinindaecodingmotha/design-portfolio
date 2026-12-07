@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { resolveLiveUrl } from '../data/portfolio';
 import { useReveal } from '../hooks/useReveal';
 import './WorkList.css';
 
@@ -31,7 +32,18 @@ function WorkListItem({ project, index }) {
         </div>
 
         <div className="work-list__preview" aria-hidden="true">
-          <span className="work-list__preview-letter">{project.title.charAt(0)}</span>
+          {project.cover ? (
+            <img
+              className="work-list__preview-image"
+              src={resolveLiveUrl(project.cover)}
+              alt=""
+              loading="lazy"
+              width="1170"
+              height="806"
+            />
+          ) : (
+            <span className="work-list__preview-letter">{project.title.charAt(0)}</span>
+          )}
         </div>
 
         <span className="work-list__arrow" aria-hidden="true">

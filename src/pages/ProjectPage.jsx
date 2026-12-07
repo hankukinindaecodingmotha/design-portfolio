@@ -20,7 +20,7 @@ export default function ProjectPage() {
 
   return (
     <main className="project-page">
-      <div className="project-page__hero" style={{ background: project.color }}>
+      <div className="project-page__hero" style={{ background: project.color, ...(project.cover && { '--project-cover-ink': project.accent }) }}>
         <div className="project-page__hero-inner">
           <Link to="/work" className="project-page__back">
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
@@ -28,13 +28,23 @@ export default function ProjectPage() {
             </svg>
             All Work
           </Link>
-          <span
-            className="project-page__letter"
-            style={{ color: project.accent }}
-            aria-hidden="true"
-          >
-            {project.title.charAt(0)}
-          </span>
+          {project.cover ? (
+            <img
+              className="project-page__cover"
+              src={resolveLiveUrl(project.cover)}
+              alt={project.coverAlt || ''}
+              width="1170"
+              height="806"
+            />
+          ) : (
+            <span
+              className="project-page__letter"
+              style={{ color: project.accent }}
+              aria-hidden="true"
+            >
+              {project.title.charAt(0)}
+            </span>
+          )}
         </div>
       </div>
 
@@ -107,6 +117,12 @@ export default function ProjectPage() {
 
           <div className="project-page__content">
             <p className="project-page__long">{project.longDescription}</p>
+            {project.process?.map(([title, description]) => (
+              <section className="project-page__process" key={title}>
+                <h2>{title}</h2>
+                <p>{description}</p>
+              </section>
+            ))}
           </div>
         </div>
 

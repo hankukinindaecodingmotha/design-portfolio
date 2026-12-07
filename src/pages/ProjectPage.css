@@ -222,3 +222,25 @@
     font-size: 1rem;
   }
 }
+
+.project-page__hero:has(.project-page__cover) .project-page__back {
+  color: var(--project-cover-ink);
+  position: relative;
+  z-index: 1;
+}
+.project-page__cover {
+  display: block;
+  width: min(100%, 52rem);
+  height: auto;
+  max-height: 55vh;
+  margin: -1rem auto 0;
+  object-fit: contain;
+  filter: drop-shadow(0 24px 25px #0007);
+}
+.project-page__process { margin-bottom: 1.6rem; }
+.project-page__process h2 {
+  font-size: 1rem;
+  font-weight: 650;
+  margin-bottom: .4rem;
+}
+.project-page__process p { color: var(--text-muted); line-height: 1.75; }
