@@ -8,3 +8,5 @@
 - Validate: GLB container and triangle counts, unit/scene checks, DXF line entities and units, source metadata, and Chrome viewport controls. Run the [official Khronos validator](https://github.com/KhronosGroup/glTF-Validator) for glTF format checks and review interior screenshots after camera changes.
 
 For the photographic-style studies, run `blender --background --factory-startup --disable-autoexec --python-exit-code 1 -P works/mies-in-parallel/interior_panoramas.py -- /absolute/path/to/staging`. Cycles renders full equirectangular JPEGs. Set MIES_DEVICE=CPU when Metal is unavailable. Review these as interpretations, not on-site 360° footage.
+
+The Farnsworth entry film uses an eye-level camera path from the lower stair to the living room. The scroll viewer maps look-through progress to an MP4 time and does not play automatically. Keep a short keyframe interval and a fast-start MP4. The companion perspective-render source is in `entry_film.py`.
