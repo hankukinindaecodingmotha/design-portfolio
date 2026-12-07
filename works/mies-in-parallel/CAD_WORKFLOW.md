@@ -6,3 +6,5 @@
 - Open GLB/BLEND in Blender. Open the 2D metre-unit DXF in a compatible CAD editor such as [FreeCAD](https://www.freecad.org/features/). The three DXFs are diagrams projected from the 3D geometry, not the HABS scans.
 - Web viewer: [Three.js r184](https://github.com/mrdoob/three.js/tree/r184), MIT, vendored runtime with OrbitControls and GLTFLoader. No local WebSocket, external modeling agent, camera, or browser extension is needed.
 - Validate: GLB container and triangle counts, unit/scene checks, DXF line entities and units, source metadata, and Chrome viewport controls. Run the [official Khronos validator](https://github.com/KhronosGroup/glTF-Validator) for glTF format checks and review interior screenshots after camera changes.
+
+For the photographic-style studies, run `blender --background --factory-startup --disable-autoexec --python-exit-code 1 -P works/mies-in-parallel/interior_panoramas.py -- /absolute/path/to/staging`. Cycles renders full equirectangular JPEGs. Set MIES_DEVICE=CPU when Metal is unavailable. Review these as interpretations, not on-site 360° footage.

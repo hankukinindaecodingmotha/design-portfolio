@@ -91,7 +91,7 @@ export const projects = [
     title: 'Mies in Parallel',
     category: 'Editorial Design',
     year: '2026',
-    description: '미스 반 데어 로에의 건축을 따라 걷는 스크롤 전시',
+    description: '1907–1968년 작품 연표와 360° 실내 전시',
     longDescription:
       '바르셀로나 파빌리온(1929), 에디스 판스워스 하우스(1951), 시그램 빌딩(1958)을 한 화면에 나열하는 대신, 관람자가 스크롤을 내리며 시대와 공간을 차례로 만나도록 구성했습니다. 모바일에서는 작품별 설명 바로 아래에서 모형과 평면을 비교할 수 있습니다.',
     process: [
