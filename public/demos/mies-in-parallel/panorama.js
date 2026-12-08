@@ -10,6 +10,7 @@ const stage=$('#pano-stage'), msg=$('#pano-status'), fallback=$('#pano-fallback'
 const buttons=[...document.querySelectorAll('[data-panorama]')];
 const panel=$('#interior-lens'), full=$('#pano-fullscreen');
 const loader=new THREE.TextureLoader(), images=new Map();
+const mobilePano=matchMedia('(max-width: 720px)').matches || Boolean(navigator.connection?.saveData);
 let lastWidth=0,lastHeight=0;
 let key='farnsworth', active='', revision=0, renderer, mesh, scene, camera, uniforms, starting=false, frame=0;
 let yaw=0,pitch=0,fov=.553, drag=null, expanded=false, fallbackOpen=false;
@@ -79,7 +80,7 @@ async function select(next,go=true){
  if(!start())return;
  fail('렌더링된 360° 장면을 여는 중입니다.');
  try {
-   if(!images.has(key))images.set(key,loader.loadAsync('panoramas/'+key+'.jpg').then(tex=>{
+   if(!images.has(key))images.set(key,loader.loadAsync('panoramas/'+key+(mobilePano?'-mobile.webp':'.jpg')).catch(error=>{if(!mobilePano)throw error;return loader.loadAsync('panoramas/'+key+'.jpg');}).then(tex=>{
      tex.colorSpace=THREE.SRGBColorSpace;tex.wrapS=THREE.RepeatWrapping;tex.anisotropy=Math.min(renderer.capabilities.getMaxAnisotropy(),4);
      return tex;
    }));

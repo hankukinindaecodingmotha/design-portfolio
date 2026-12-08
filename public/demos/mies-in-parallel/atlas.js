@@ -239,7 +239,7 @@ async function load(key){
   const canvas=renderer.domElement;
   canvas.hidden=true;
   try{
-    if(!cache.has(key))cache.set(key,loader.loadAsync('models/'+key+'.glb').then(g=>{addSurfaceDetail(g.scene);return g.scene;}));
+    if(!cache.has(key))cache.set(key,loader.loadAsync('models/'+key+(key==='farnsworth'?'-lite':'')+'.glb').then(g=>{addSurfaceDetail(g.scene);return g.scene;}));
     const next=await cache.get(key);
     if(key!==selected||loading!==key)return;
     loading=null;activeObject=next;loaded=key;scene.add(next);
